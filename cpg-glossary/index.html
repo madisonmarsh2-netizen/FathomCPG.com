@@ -24,6 +24,19 @@
 .gl-preview img{display:block;width:100%;height:auto;border-radius:8px}
 .gl-preview .tape{left:50%;top:-14px;margin-left:-55px;transform:rotate(-4deg)}
 .gl-collapsed .gl-row:nth-child(n+5){display:none}
+.gl-gate{display:grid;gap:12px;width:100%;max-width:560px}
+.gl-gate[hidden]{display:none}
+.gl-gate-row{display:flex;gap:12px;flex-wrap:wrap}
+.gl-gate input[type=email]{flex:1;min-width:220px;height:50px;font:inherit;font-size:16px;color:#2B1B17;background:#FBF8EE;border:2px solid #4A312B;border-radius:999px;padding:0 22px}
+.gl-gate input[type=email]:focus{outline:none;border-color:#E94A27}
+.gl-gate input[type=email]::placeholder{color:rgba(43,27,23,.45)}
+.gl-gate-consent{margin:0;font-size:13px;line-height:1.4;opacity:.8}
+.gl-gate-consent a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.gl-gate-msg{margin:0;font-size:15px;min-height:1.2em}
+.gl-ready{display:grid;gap:14px;justify-items:start}
+.gl-ready[hidden]{display:none}
+.gl-ready p{margin:0;font-size:22px;font-weight:700}
+@media (max-width:520px){.gl-gate-row .pill{width:100%}}
 .gl-more{display:flex;justify-content:center;margin-top:22px}
 .gl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:56px;background:#FBF8EE;border:2px solid #4A312B;border-radius:24px;padding:30px 30px 10px}
 .gl-sec{position:relative;margin:0;padding:0 0 22px}
@@ -37,6 +50,7 @@
 @media (max-width:900px){.gl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gl-sec:nth-child(n)::before{content:none}.gl-sec:nth-child(even)::before{content:""}}
 @media (max-width:600px){.gl-grid{grid-template-columns:minmax(0,1fr);padding:22px 20px 6px;border-radius:18px}.gl-sec:nth-child(n)::before{content:none}}
 </style>
+<noscript><style>#gl-gate{display:none}#gl-ready{display:grid!important}</style></noscript>
 </head>
 <body>
 <svg class="svgdefs" aria-hidden="true"><defs>
@@ -70,7 +84,20 @@
       <span class="label">Free download</span>
       <h1>The CPG Glossary</h1>
       <p>The acronyms buyers, brokers, distributors and CPG nerds use, in plain English. One page, six sections, ready to keep open during your next buyer call or hand to a new hire.</p>
-      <a class="pill tomato" id="gl-download" href="/downloads/fathom-cpg-glossary.pdf" download>Download the glossary (PDF) <span class="arr">→</span></a>
+      <form class="gl-gate" id="gl-gate" name="cpg-glossary" method="POST" action="/" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="cpg-glossary">
+        <p style="display:none"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <div class="gl-gate-row">
+          <input type="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" required>
+          <button type="submit" class="pill tomato">Download the glossary (PDF) <span class="arr">→</span></button>
+        </div>
+        <p class="gl-gate-consent">By submitting your email address, you agree to receive our newsletter and other marketing communications from Fathom CPG. You may unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms of Use</a> for more information.</p>
+        <p class="gl-gate-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="gl-ready" id="gl-ready" hidden>
+        <p>✓ You're in. Your download is ready.</p>
+        <a class="pill tomato" id="gl-download" href="/downloads/fathom-cpg-glossary.pdf" download>Download the glossary (PDF) <span class="arr">→</span></a>
+      </div>
       </div>
       <div class="gl-preview"><i class="tape" aria-hidden="true"></i><img src="/img/cpg-glossary-preview.webp" width="850" height="1100" alt="The one-page CPG Glossary PDF: six color-coded sections of terms, from Selling in to Channels and marketing" loading="eager"></div>
     </div>
@@ -223,6 +250,31 @@
 <script>
 (function(){
   var btn=document.getElementById('gl-download');
+  var KEY='fathom-glossary-unlocked';
+  function unlock(startDownload){
+    var gate=document.getElementById('gl-gate'),ready=document.getElementById('gl-ready');
+    if(gate)gate.hidden=true;
+    if(ready)ready.hidden=false;
+    try{localStorage.setItem(KEY,'1');localStorage.setItem('fathom-newsletter-popup','done')}catch(e){}
+    if(startDownload&&btn)btn.click();
+  }
+  var gate=document.getElementById('gl-gate');
+  if(gate){
+    var msg=gate.querySelector('.gl-gate-msg'),go=gate.querySelector('button[type=submit]');
+    try{if(localStorage.getItem(KEY))unlock(false)}catch(e){}
+    gate.addEventListener('submit',function(e){
+      e.preventDefault();
+      go.disabled=true;msg.textContent='';
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(gate)).toString()})
+        .then(function(r){
+          if(!r.ok)throw 0;
+          if(typeof gtag==='function')gtag('event','generate_lead',{form_name:'cpg-glossary'});
+          unlock(true);
+        })
+        .catch(function(){msg.textContent='Something went wrong. Please try again or email madison@fathomcpg.com.'})
+        .then(function(){go.disabled=false});
+    });
+  }
   if(btn&&typeof gtag==='function'){btn.addEventListener('click',function(){gtag('event','template_download',{file_name:'fathom-cpg-glossary.pdf'})})}
   // Show a few terms per section first; the button reveals the rest. Without JS the full list simply shows.
   var grid=document.getElementById('gl-grid'),tg=document.getElementById('gl-toggle');
