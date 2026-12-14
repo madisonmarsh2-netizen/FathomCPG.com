@@ -16,15 +16,17 @@
 <link rel="preload" href="/fonts/PerfectlyNineties-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <style>
-.gl-grid{column-count:3;column-gap:28px;column-rule:1px dashed rgba(74,49,43,.35);background:#FBF8EE;border:2px solid #4A312B;border-radius:24px;padding:30px 30px 10px}
-.gl-sec{break-inside:avoid-column;margin:0 0 22px}
+.page[data-page=cpg-glossary] .statement h1{font-size:clamp(28px,3.2vw,52px);line-height:1.1;max-width:960px}
+.gl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:56px;background:#FBF8EE;border:2px solid #4A312B;border-radius:24px;padding:30px 30px 10px}
+.gl-sec{position:relative;margin:0;padding:0 0 22px}
+.gl-sec:nth-child(3n+2)::before,.gl-sec:nth-child(3n)::before{content:"";position:absolute;left:-28px;top:0;bottom:0;border-left:1px dashed rgba(74,49,43,.35)}
 .gl-lab{display:inline-block;font:700 12px/1 "Archivo Narrow",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px 5px;border-radius:999px;margin:0 0 10px}
 .gl-sec dl{margin:0}
 .gl-row{break-inside:avoid;margin:0 0 8px;font-size:17px;line-height:1.35;color:#2B1B17}
 .gl-row dt{display:inline;font:600 16px/1.35 "Archivo Narrow",Arial,sans-serif;color:#430810;letter-spacing:.02em;margin-right:6px}
 .gl-row dd{display:inline;margin:0}
-@media (max-width:900px){.gl-grid{column-count:2}}
-@media (max-width:600px){.gl-grid{column-count:1;column-rule:none;padding:22px 20px 6px;border-radius:18px}}
+@media (max-width:900px){.gl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gl-sec:nth-child(n)::before{content:none}.gl-sec:nth-child(even)::before{content:""}}
+@media (max-width:600px){.gl-grid{grid-template-columns:minmax(0,1fr);padding:22px 20px 6px;border-radius:18px}.gl-sec:nth-child(n)::before{content:none}}
 </style>
 </head>
 <body>
