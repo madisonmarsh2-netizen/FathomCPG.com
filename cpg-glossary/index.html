@@ -23,7 +23,6 @@
 .gl-preview{position:relative;justify-self:center;width:min(100%,330px);background:#FBF8EE;border:2px solid #4A312B;border-radius:18px;padding:14px;box-shadow:6px 8px 0 rgba(67,8,16,.16);transform:rotate(2deg)}
 .gl-preview img{display:block;width:100%;height:auto;border-radius:8px}
 .gl-preview .tape{left:50%;top:-14px;margin-left:-55px;transform:rotate(-4deg)}
-.gl-collapsed .gl-row:nth-child(n+5){display:none}
 .gl-gate{display:grid;gap:12px;width:100%;max-width:560px}
 .gl-gate[hidden]{display:none}
 .gl-gate-row{display:flex;gap:12px;flex-wrap:wrap}
@@ -37,7 +36,8 @@
 .gl-ready[hidden]{display:none}
 .gl-ready p{margin:0;font-size:22px;font-weight:700}
 @media (max-width:520px){.gl-gate-row .pill{width:100%}}
-.gl-more{display:flex;justify-content:center;margin-top:22px}
+.gl-more{display:grid;justify-items:center;gap:14px;margin-top:22px;text-align:center}
+.gl-more p{margin:0;font-size:17px}
 .gl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:56px;background:#FBF8EE;border:2px solid #4A312B;border-radius:24px;padding:30px 30px 10px}
 .gl-sec{position:relative;margin:0;padding:0 0 22px}
 .gl-sec:nth-child(3n+2)::before,.gl-sec:nth-child(3n)::before{content:"";position:absolute;left:-28px;top:0;bottom:0;border-left:1px dashed rgba(74,49,43,.35)}
@@ -105,7 +105,7 @@
 
   <section class="chapter">
     <div class="sec-head"><h2>What's inside</h2></div>
-    <div class="gl-grid" id="gl-grid">
+    <div class="gl-grid">
       <section class="gl-sec">
         <span class="gl-lab" style="background:#4E590B;color:#F2E893">Selling in</span>
         <dl>
@@ -113,18 +113,6 @@
         <div class="gl-row"><dt>SKU</dt><dd>Stock keeping unit: one specific item, flavor and size.</dd></div>
         <div class="gl-row"><dt>UPC</dt><dd>Universal product code, the barcode scanned at checkout.</dd></div>
         <div class="gl-row"><dt>NIF</dt><dd>New item form: the retailer's paperwork to set up your item.</dd></div>
-        <div class="gl-row"><dt>Door</dt><dd>One store. 500 doors means 500 stores.</dd></div>
-        <div class="gl-row"><dt>Line review</dt><dd>When a buyer resets a category and decides what stays, goes or gets added.</dd></div>
-        <div class="gl-row"><dt>POG</dt><dd>Planogram: the retailer's map of where each item sits on shelf.</dd></div>
-        <div class="gl-row"><dt>Slotting</dt><dd>A fee paid to the retailer for new shelf space.</dd></div>
-        <div class="gl-row"><dt>Free fill</dt><dd>Product you give away to fill the shelf when a new store picks you up.</dd></div>
-        <div class="gl-row"><dt>DC</dt><dd>Distribution center: the warehouse that ships to stores.</dd></div>
-        <div class="gl-row"><dt>DSD</dt><dd>Direct store delivery: product goes straight to the store, skipping the DC.</dd></div>
-        <div class="gl-row"><dt>Broker</dt><dd>A commissioned rep who manages retailer relationships for you.</dd></div>
-        <div class="gl-row"><dt>SRP</dt><dd>Suggested retail price. Also MSRP.</dd></div>
-        <div class="gl-row"><dt>EDLP</dt><dd>Everyday low price: a lower shelf price all year instead of promos.</dd></div>
-        <div class="gl-row"><dt>SPIFF</dt><dd>Sales performance incentive fund: money you pay distributor sales reps to push your item.</dd></div>
-        <div class="gl-row"><dt>WBENC</dt><dd>Women's Business Enterprise National Council, which certifies women-owned businesses (WBE).</dd></div>
         </dl>
       </section>
       <section class="gl-sec">
@@ -134,16 +122,6 @@
         <div class="gl-row"><dt>TPR</dt><dd>Temporary price reduction: a short-term shelf price cut, often planned quarterly.</dd></div>
         <div class="gl-row"><dt>PPG</dt><dd>Promoted product group: similar products grouped together, like every flavor in one size, so they're priced, promoted and tracked as one.</dd></div>
         <div class="gl-row"><dt>OI</dt><dd>Off invoice: a discount taken straight off your invoice price.</dd></div>
-        <div class="gl-row"><dt>MCB</dt><dd>Manufacturer chargeback: the distributor bills you back for a promo after it runs.</dd></div>
-        <div class="gl-row"><dt>Scan</dt><dd>The retailer charges you per unit sold at the register during a promo.</dd></div>
-        <div class="gl-row"><dt>Deductions</dt><dd>Money a retailer or distributor subtracts from what they pay you.</dd></div>
-        <div class="gl-row"><dt>Accrual</dt><dd>Money you set aside on your books for trade you owe but haven't been billed for yet.</dd></div>
-        <div class="gl-row"><dt>End cap</dt><dd>The display at the end of an aisle.</dd></div>
-        <div class="gl-row"><dt>Side cap</dt><dd>A smaller display on the side of an end cap.</dd></div>
-        <div class="gl-row"><dt>Off-shelf display</dt><dd>Any spot outside your home shelf, like a floor shipper or a pallet.</dd></div>
-        <div class="gl-row"><dt>Lift</dt><dd>How much more you sell in a promo week than in a normal week (your baseline), shown as a percent.</dd></div>
-        <div class="gl-row"><dt>Gross to net</dt><dd>The gap between sales at list price and what you keep after trade.</dd></div>
-        <div class="gl-row"><dt>ROI</dt><dd>Return on investment.</dd></div>
         </dl>
       </section>
       <section class="gl-sec">
@@ -153,16 +131,6 @@
         <div class="gl-row"><dt>Syndicated data</dt><dd>Retail sales data sold by SPINS, Circana and NIQ.</dd></div>
         <div class="gl-row"><dt>Panel data</dt><dd>Shopper-level purchases from household panels like Numerator.</dd></div>
         <div class="gl-row"><dt>MULO</dt><dd>Multi-outlet: one combined view of grocery, mass, drug and more.</dd></div>
-        <div class="gl-row"><dt>%ACV</dt><dd>All commodity volume: how much of a market's sales run through stores that carry you.</dd></div>
-        <div class="gl-row"><dt>TDP</dt><dd>Total distribution points: %ACV added up across all your SKUs.</dd></div>
-        <div class="gl-row"><dt>Velocity</dt><dd>How fast an item sells where it's carried. Use it to compare items, not total sales.</dd></div>
-        <div class="gl-row"><dt>UPSPW / $SPW</dt><dd>Units or dollars per store per week, the two most common ways to measure velocity.</dd></div>
-        <div class="gl-row"><dt>$/SPP</dt><dd>Dollars per store per point of distribution (sales divided by %ACV).</dd></div>
-        <div class="gl-row"><dt>HH penetration</dt><dd>Share of households that bought you in a period.</dd></div>
-        <div class="gl-row"><dt>Repeat rate</dt><dd>Share of buyers who came back to buy again.</dd></div>
-        <div class="gl-row"><dt>YA</dt><dd>Year ago. Also YoY, year over year.</dd></div>
-        <div class="gl-row"><dt>L52W / L12W / L4W</dt><dd>Latest 52, 12 or 4 weeks of data.</dd></div>
-        <div class="gl-row"><dt>KPI</dt><dd>Key performance indicator.</dd></div>
         </dl>
       </section>
       <section class="gl-sec">
@@ -172,10 +140,6 @@
         <div class="gl-row"><dt>GP / GM</dt><dd>Gross profit is sales minus COGS. Gross margin is that profit as a percent of sales.</dd></div>
         <div class="gl-row"><dt>Retailer margin</dt><dd>The share of shelf price the retailer keeps.</dd></div>
         <div class="gl-row"><dt>Retail media</dt><dd>Ads bought on a retailer's own site, app or in-store screens.</dd></div>
-        <div class="gl-row"><dt>ROAS</dt><dd>Return on ad spend.</dd></div>
-        <div class="gl-row"><dt>CAC</dt><dd>Customer acquisition cost.</dd></div>
-        <div class="gl-row"><dt>AOV</dt><dd>Average order value.</dd></div>
-        <div class="gl-row"><dt>CLTV</dt><dd>Customer lifetime value. Also LTV.</dd></div>
         </dl>
       </section>
       <section class="gl-sec">
@@ -185,13 +149,6 @@
         <div class="gl-row"><dt>EDI</dt><dd>Electronic data interchange: how retailers send orders and invoices system to system.</dd></div>
         <div class="gl-row"><dt>3PL</dt><dd>Third-party logistics: an outside warehouse that stores and ships for you.</dd></div>
         <div class="gl-row"><dt>WMS</dt><dd>Warehouse management system.</dd></div>
-        <div class="gl-row"><dt>ERP</dt><dd>Enterprise resource planning: one system that runs your orders, inventory and accounting.</dd></div>
-        <div class="gl-row"><dt>Co-man</dt><dd>Co-manufacturer (or co-packer) that makes your product.</dd></div>
-        <div class="gl-row"><dt>FIFO</dt><dd>First in, first out: oldest inventory ships first.</dd></div>
-        <div class="gl-row"><dt>QA / QC</dt><dd>Quality assurance and quality control.</dd></div>
-        <div class="gl-row"><dt>HACCP</dt><dd>Hazard analysis and critical control points, a food safety plan.</dd></div>
-        <div class="gl-row"><dt>GMP</dt><dd>Good manufacturing practices.</dd></div>
-        <div class="gl-row"><dt>FBA</dt><dd>Fulfilled by Amazon.</dd></div>
         </dl>
       </section>
       <section class="gl-sec">
@@ -201,12 +158,10 @@
         <div class="gl-row"><dt>B2B / B2C</dt><dd>Business to business / business to consumer.</dd></div>
         <div class="gl-row"><dt>CRM</dt><dd>Customer relationship management.</dd></div>
         <div class="gl-row"><dt>SEO</dt><dd>Search engine optimization.</dd></div>
-        <div class="gl-row"><dt>PPC</dt><dd>Pay-per-click ads. Also SEM, search engine marketing.</dd></div>
-        <div class="gl-row"><dt>RTD / RTE</dt><dd>Ready to drink / ready to eat.</dd></div>
         </dl>
       </section>
     </div>
-    <div class="gl-more"><button type="button" class="pill" id="gl-toggle" aria-expanded="false" aria-controls="gl-grid" hidden>Show all 69 terms</button></div>
+    <div class="gl-more"><p>A sample: 24 of the 69 terms. The full glossary is in the PDF.</p><a class="pill tomato" id="gl-getfull" href="#gl-gate">Get the full glossary <span class="arr">→</span></a></div>
   </section>
 
   <section class="chapter cta panel pattern-cta ticket-cta">
@@ -276,15 +231,18 @@
     });
   }
   if(btn&&typeof gtag==='function'){btn.addEventListener('click',function(){gtag('event','template_download',{file_name:'fathom-cpg-glossary.pdf'})})}
-  // Show a few terms per section first; the button reveals the rest. Without JS the full list simply shows.
-  var grid=document.getElementById('gl-grid'),tg=document.getElementById('gl-toggle');
-  if(grid&&tg){
-    grid.classList.add('gl-collapsed');tg.hidden=false;
-    tg.addEventListener('click',function(){
-      var open=!grid.classList.toggle('gl-collapsed');
-      tg.setAttribute('aria-expanded',open?'true':'false');
-      tg.textContent=open?'Show fewer terms':'Show all 69 terms';
-      if(!open){grid.scrollIntoView({block:'center'})}
+  // "Get the full glossary" jumps to the email box, or to the download button once they have already unlocked it.
+  var full=document.getElementById('gl-getfull');
+  if(full){
+    full.addEventListener('click',function(e){
+      var g=document.getElementById('gl-gate'),r=document.getElementById('gl-ready');
+      var t=(g&&!g.hidden)?g:r;
+      if(!t)return;
+      e.preventDefault();
+      var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      t.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+      var f=t.querySelector('input[type=email],a.pill');
+      if(f)setTimeout(function(){f.focus({preventScroll:true})},calm?0:450);
     });
   }
 })();
