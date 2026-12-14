@@ -1044,3 +1044,5 @@ html.cs-js [data-count]:not(.cs-set){visibility:hidden}
   .cs-cta .inner{padding:44px 20px}
   .cs-cta .pill{height:auto;min-height:50px;padding:14px 22px;max-width:100%;text-align:center;line-height:1.25;white-space:normal}
 }
+/* two free-resource links in the footer: stack them */
+.foot-news .rh-link{display:block;width:fit-content}
