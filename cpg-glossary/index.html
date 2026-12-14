@@ -17,6 +17,14 @@
 <link rel="stylesheet" href="/css/site.css">
 <style>
 .page[data-page=cpg-glossary] .statement h1{font-size:clamp(28px,3.2vw,52px);line-height:1.1;max-width:960px}
+.gl-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;max-width:1100px;margin:0 auto;text-align:left}
+.gl-hero .copy{display:grid;gap:28px;justify-items:start}
+.gl-hero .copy p{max-width:none;text-wrap:pretty}
+.gl-preview{position:relative;justify-self:center;width:min(100%,330px);background:#FBF8EE;border:2px solid #4A312B;border-radius:18px;padding:14px;box-shadow:6px 8px 0 rgba(67,8,16,.16);transform:rotate(2deg)}
+.gl-preview img{display:block;width:100%;height:auto;border-radius:8px}
+.gl-preview .tape{left:50%;top:-14px;margin-left:-55px;transform:rotate(-4deg)}
+.gl-collapsed .gl-row:nth-child(n+5){display:none}
+.gl-more{display:flex;justify-content:center;margin-top:22px}
 .gl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:56px;background:#FBF8EE;border:2px solid #4A312B;border-radius:24px;padding:30px 30px 10px}
 .gl-sec{position:relative;margin:0;padding:0 0 22px}
 .gl-sec:nth-child(3n+2)::before,.gl-sec:nth-child(3n)::before{content:"";position:absolute;left:-28px;top:0;bottom:0;border-left:1px dashed rgba(74,49,43,.35)}
@@ -25,6 +33,7 @@
 .gl-row{break-inside:avoid;margin:0 0 8px;font-size:17px;line-height:1.35;color:#2B1B17}
 .gl-row dt{display:inline;font:600 16px/1.35 "Archivo Narrow",Arial,sans-serif;color:#430810;letter-spacing:.02em;margin-right:6px}
 .gl-row dd{display:inline;margin:0}
+@media (max-width:820px){.gl-hero{grid-template-columns:minmax(0,1fr);gap:36px}.gl-preview{width:min(100%,300px)}}
 @media (max-width:900px){.gl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gl-sec:nth-child(n)::before{content:none}.gl-sec:nth-child(even)::before{content:""}}
 @media (max-width:600px){.gl-grid{grid-template-columns:minmax(0,1fr);padding:22px 20px 6px;border-radius:18px}.gl-sec:nth-child(n)::before{content:none}}
 </style>
@@ -56,17 +65,20 @@
 <!-- ================= CPG GLOSSARY — edit page copy below ================= -->
 <div class="page on" data-page="cpg-glossary">
   <section class="chapter statement">
-    <div class="statement-inner">
+    <div class="gl-hero">
+      <div class="copy">
       <span class="label">Free download</span>
       <h1>The CPG Glossary</h1>
       <p>The acronyms buyers, brokers, distributors and CPG sales nerds use, in plain English. One page, six sections, ready to keep open during your next buyer call or hand to a new hire.</p>
       <a class="pill tomato" id="gl-download" href="/downloads/fathom-cpg-glossary.pdf" download>Download the glossary (PDF) <span class="arr">→</span></a>
+      </div>
+      <div class="gl-preview"><i class="tape" aria-hidden="true"></i><img src="/img/cpg-glossary-preview.webp" width="850" height="1100" alt="The one-page CPG Glossary PDF: six color-coded sections of terms, from Selling in to Channels and marketing" loading="eager"></div>
     </div>
   </section>
 
   <section class="chapter">
     <div class="sec-head"><h2>What's inside</h2></div>
-    <div class="gl-grid">
+    <div class="gl-grid" id="gl-grid">
       <section class="gl-sec">
         <span class="gl-lab" style="background:#4E590B;color:#F2E893">Selling in</span>
         <dl>
@@ -167,6 +179,7 @@
         </dl>
       </section>
     </div>
+    <div class="gl-more"><button type="button" class="pill" id="gl-toggle" aria-expanded="false" aria-controls="gl-grid" hidden>Show all 69 terms</button></div>
   </section>
 
   <section class="chapter cta panel pattern-cta ticket-cta">
@@ -211,6 +224,17 @@
 (function(){
   var btn=document.getElementById('gl-download');
   if(btn&&typeof gtag==='function'){btn.addEventListener('click',function(){gtag('event','template_download',{file_name:'fathom-cpg-glossary.pdf'})})}
+  // Show a few terms per section first; the button reveals the rest. Without JS the full list simply shows.
+  var grid=document.getElementById('gl-grid'),tg=document.getElementById('gl-toggle');
+  if(grid&&tg){
+    grid.classList.add('gl-collapsed');tg.hidden=false;
+    tg.addEventListener('click',function(){
+      var open=!grid.classList.toggle('gl-collapsed');
+      tg.setAttribute('aria-expanded',open?'true':'false');
+      tg.textContent=open?'Show fewer terms':'Show all 69 terms';
+      if(!open){grid.scrollIntoView({block:'center'})}
+    });
+  }
 })();
 </script>
 </body>
